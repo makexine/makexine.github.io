@@ -1,0 +1,6 @@
+/* Keep the compact results and takeaway slides close together instead of stretching them to a full viewport. */
+.dune-page .presentation-slide[data-slide-label="基准与结果"],
+.dune-page .presentation-slide[data-slide-label="研究贡献"]{min-height:0;align-items:flex-start;padding-top:34px;padding-bottom:34px}
+.dune-page .presentation-slide[data-slide-label="研究贡献"]{display:block}
+.dune-page .presentation-slide[data-slide-label="研究贡献"]>p{margin-bottom:0}
+@media(max-width:600px){.dune-page .presentation-slide[data-slide-label="基准与结果"],.dune-page .presentation-slide[data-slide-label="研究贡献"]{padding-top:24px;padding-bottom:24px}}

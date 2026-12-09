@@ -1,0 +1,10 @@
+/* MinScene overview figure is a wide system diagram; give it the full slide width. */
+.minscene-page .method-figure{width:100%;margin:20px 0 24px}
+.minscene-page .method-figure img{display:block;width:100%;max-height:none!important;height:auto;object-fit:contain;padding:0}
+.minscene-page .method-figure img{max-height:none!important}
+.minscene-page .method-figure figcaption{max-width:100%}
+@media(min-width:1000px){.minscene-page .presentation-slide[data-slide-label="方法"] .detail-section>div{min-width:0}.minscene-page .presentation-slide[data-slide-label="方法"] .method-figure{width:min(100%,1100px);margin-inline:auto}.minscene-page .presentation-slide[data-slide-label="方法"] .method-steps{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.minscene-page .presentation-slide[data-slide-label="基准与结果"],.minscene-page .presentation-slide[data-slide-label="研究贡献"]{min-height:0;align-items:flex-start;padding-top:34px;padding-bottom:34px}
+.minscene-page .presentation-slide[data-slide-label="研究贡献"]{display:block}
+.minscene-page .presentation-slide[data-slide-label="研究贡献"]>p{margin-bottom:0}
+@media(max-width:600px){.minscene-page .presentation-slide[data-slide-label="基准与结果"],.minscene-page .presentation-slide[data-slide-label="研究贡献"]{padding-top:24px;padding-bottom:24px}}

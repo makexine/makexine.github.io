@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f5f0">
+  <meta name="description" content="DUNE：通过证据图传播源事实更新，维护智能体长期记忆中的派生结论。">
+  <title>DUNE: Keeping Derived Memories Consistent with Changing Facts · 马可欣</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="detail.css">
+  <link rel="stylesheet" href="presentation.css"><link rel="stylesheet" href="dune.css">
+</head>
+<body class="detail-page dune-page">
+  <a class="skip-link" href="#main">跳转到正文</a>
+  <header class="site-header"><div class="shell header-inner"><a class="brand" href="index.html#top" aria-label="马可欣主页"><span class="brand-mark">M<span class="brand-dot">.</span></span><span class="brand-name">MA KEXIN</span></a><nav aria-label="项目导航"><a href="index.html#research">所有项目</a></nav></div></header>
+  <main id="main">
+    <section class="detail-hero shell"><a class="back-link" href="index.html#research">← 返回所有项目</a><div class="detail-kicker">ACL · CCF A · 2027 · 第一作者</div><h1>DUNE:<br><span class="serif-italic">Derived Memory</span></h1><p class="detail-subtitle">Keeping Derived Memories Consistent with Changing Facts</p><p class="detail-summary">事实更新后，智能体不仅要记住新事实，还要修正由旧事实推导出的结论。DUNE 将证据及其依赖关系组织成图，在源事实变化时沿图传播更新，降低过时记忆继续影响回答的风险。</p><div class="detail-actions"><a class="button primary" href="https://arxiv.org/abs/2612.03740" target="_blank" rel="noopener noreferrer">阅读 arXiv 论文 <span aria-hidden="true">↗</span></a></div><div class="detail-byline"><strong>作者</strong><span class="author-names">Kexin Ma · Meng Zhang · Shenglin Chen · Changwu Zhang · Shixuan Liu · Ruochun Jin</span><span class="author-role">Kexin Ma、Meng Zhang · 共同一作；Ruochun Jin · 通讯作者</span><span class="detail-byline-topic">Agent Memory / Derived Memory Maintenance</span></div></section>
+
+    <section class="presentation-slide detail-body shell" data-slide-label="研究问题"><div class="detail-section"><div class="section-kicker">01 / PROBLEM</div><div><h2>事实变了，推导出的结论也要更新</h2><p>长期记忆系统通常关注如何替换过时事实，但源事实变化还可能使下游答案、结论或计划失效，即使新结论从未被明确陈述。比如，会议时间从 16:00 改为 15:30，依赖会议时间推导出的出发时间也需要随之更新。</p><p>这项任务称为<strong>派生记忆维护（Derived Memory Maintenance, DMM）</strong>：在更新源证据的同时，追踪并修订依赖它的派生记忆，同时保留无关信息和有效的历史记录。</p><figure class="detail-figure inline-figure"><img src="MKX_ICLR_DUNE/figures/DUNE_三张图_可编辑合集/幻灯片1_web.png" alt="DUNE 引言示例：比较 LLM、记忆插件与 DUNE 在事实更新后回答派生问题的表现。" loading="lazy"><figcaption><strong>图 1.</strong> 引言示例：源事实更新后，DUNE 沿证据依赖更新派生结论，避免复用过时答案。</figcaption></figure><aside class="insight-note"><span class="note-label">核心问题</span><p>系统能否找回新事实只是第一步；关键还在于识别哪些旧结论依赖它，并判断这些结论是否仍然适用于当前状态。</p></aside></div></div></section>
+
+    <section class="presentation-slide detail-body shell" data-slide-label="方法"><div class="detail-section"><div class="section-kicker">02 / METHOD</div><div><h2>将证据依赖建成图，并传播更新</h2><p>DUNE（<em>Derived memory Updating through Networked Evidence</em>）由两个阶段组成：增量维护证据图，再在完整图上执行更新传播。图节点表示命题级证据，边表示相似、矛盾、派生和修订等关系。</p><figure class="detail-figure method-figure"><img src="MKX_ICLR_DUNE/figures/DUNE_三张图_可编辑合集/幻灯片3_web.png" alt="DUNE 方法总览：证据图的增量维护、全图更新传播与两轮问答流程。" loading="lazy"><figcaption><strong>图 2.</strong> 方法总览：DUNE 在两轮交互中维护命题图，并在回答前执行全图更新传播。</figcaption></figure><figure class="detail-figure method-figure"><img src="MKX_ICLR_DUNE/figures/DUNE_三张图_可编辑合集/幻灯片4_web.png" alt="DUNE 的具体更新传播机制：相似、矛盾、派生、修订边约束及全图推理示例。" loading="lazy"><figcaption><strong>图 3.</strong> 更新传播机制：四类关系共同约束命题有效性与当前性，使事实变化影响相关派生结论。</figcaption></figure><ol class="method-steps"><li><span class="step-index">01</span><div><h3>构建命题图</h3><p>从自然语言证据抽取命题节点，记录主体、谓词、取值、有效时间与来源。</p></div></li><li><span class="step-index">02</span><div><h3>识别依赖关系</h3><p>建立相似、矛盾、派生及修订边；模型回答所依据的证据也记录为派生关系。</p></div></li><li><span class="step-index">03</span><div><h3>维护两类状态</h3><p>每个节点维护有效性（validity）与当前性（currentness）：前者表示现有证据对命题的支持程度，后者表示命题是否仍适用于最新状态。过时不等于过去不真实，因此旧事实可以仍有证据支持、但当前性很低。</p></div></li><li><span class="step-index">04</span><div><h3>全图传播更新</h3><p>相似边约束两条命题的有效性接近，矛盾边惩罚互相矛盾的命题同时保持高有效性；修订边用新命题的有效性压低旧命题的当前性，派生边则要求结论的当前性不高于其前提。系统先以投影梯度下降求有效性，再固定有效性、用坐标更新求当前性，并投影满足派生约束。每轮考虑完整可见图，直到变量变化低于阈值或达到迭代上限。</p></div></li><li><span class="step-index">05</span><div><h3>基于当前状态检索</h3><p>传播完成后冻结图状态，按活跃度 <code>aᵢ = vᵢ × cᵢ</code> 排序；只有证据支持且仍然当前的命题才会优先召回。例：旧事实“办公室在 A 楼”被新事实“搬到 B 楼”修订后，旧事实可保留历史有效性，但当前性降低；依赖它的“A 楼前台收件”结论也会受派生约束而降低当前性。具体分数由全图优化得出，不是固定沿边减去某个值。</p></div></li></ol></div></div></section>
+
+    <section class="presentation-slide detail-body shell" data-slide-label="基准与结果"><div class="detail-section"><div class="section-kicker">03 / BENCHMARK & RESULTS</div><div><h2>DRM-bench：评估更新能否传到下游</h2><p>作者构建 <strong>DRM-bench</strong>，包含 3,200 个两轮场景，覆盖语义记忆、情景记忆和程序记忆（工具使用）。每个场景先建立源事实与依赖结论，再写回模型实际回答，随后提供事实更新，评估系统能否同时回答更新后的源问题与派生问题。数据由 GPT-5.6-sol 生成，并由两位标注者核验。</p><p>实验与 8 种基线比较，包括检索方法及 Mem0、A-MEM、LangMem、LightMem、PowerMem 等记忆系统；结果为 5 次重复实验的平均值。</p><div class="metric-grid"><div class="metric-card"><span class="metric-value">52.0%</span><span class="metric-label">平均 F1</span><span class="metric-context">较基线平均高 9.6 个百分点</span></div><div class="metric-card"><span class="metric-value">84.8%</span><span class="metric-label">SourceUpdate</span><span class="metric-context">源事实更新准确率</span></div><div class="metric-card"><span class="metric-value">73.6%</span><span class="metric-label">DerivedUpdate</span><span class="metric-context">派生结论更新准确率</span></div><div class="metric-card"><span class="metric-value">+22.5</span><span class="metric-label">DerivedUpdate 提升</span><span class="metric-context">较基线平均高 22.5 个百分点</span></div></div><p class="metric-caveat">SourceUpdate 与 DerivedUpdate 是第二轮源问题和派生问题的判定准确率；DUNE 的派生更新优势高于源事实更新优势，符合该研究关注下游传播的目标。</p></div></div></section>
+
+    <section class="presentation-slide detail-gallery shell" data-slide-label="研究贡献"><div class="section-kicker">04 / TAKEAWAY</div><h2>从“记住变化”到“维护变化的后果”</h2><p>DUNE 将长期记忆更新表示为证据图上的状态维护：保留证据历史，区分有效性与当前性，并让更新沿依赖关系传递到受影响的结论。</p></section>
+
+    <section class="presentation-slide detail-footer" data-slide-label="论文信息"><div class="shell detail-footer-inner"><div><div class="section-kicker">DUNE · ACL · CCF A</div><h2>Keeping Derived Memories<br>Consistent with Changing Facts</h2></div><div class="detail-actions"><a class="button primary" href="https://arxiv.org/abs/2612.03740" target="_blank" rel="noopener noreferrer">arXiv · 2612.03740 ↗</a></div></div></section>
+  </main>
+  <footer class="site-footer"><div class="shell footer-inner"><a class="footer-brand" href="index.html#top">M<span>.</span></a><span>© <span id="year">2026</span> 马可欣 · 保持好奇。</span><a href="#main">回到顶部 ↑</a></div></footer>
+  <script src="script.js" defer></script>
+  <script src="presentation.js" defer></script>
+</body>
+</html>

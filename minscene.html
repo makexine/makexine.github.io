@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f6f5f0">
+  <meta name="description" content="MinScene：以最小描述长度发现对话中的情景记忆边界，提升智能体对连贯事件的检索能力。">
+  <title>MinScene: Finding Episodic Memory Boundaries Through Compression · 马可欣</title>
+  <link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="detail.css"><link rel="stylesheet" href="presentation.css"><link rel="stylesheet" href="minscene.css">
+</head>
+<body class="detail-page minscene-page">
+  <a class="skip-link" href="#main">跳转到正文</a>
+  <header class="site-header"><div class="shell header-inner"><a class="brand" href="index.html#top" aria-label="马可欣主页"><span class="brand-mark">M<span class="brand-dot">.</span></span><span class="brand-name">MA KEXIN</span></a><nav aria-label="项目导航"><a href="index.html#research">所有项目</a></nav></div></header>
+  <main id="main">
+    <section class="detail-hero shell"><a class="back-link" href="index.html#research">← 返回所有项目</a><div class="detail-kicker">AAAI · CCF A · 2027 · 第一作者</div><h1>MinScene:<br><span class="serif-italic">Episodic Memory</span></h1><p class="detail-subtitle">Finding Episodic Memory Boundaries Through Compression</p><p class="detail-summary">对话记忆不只是事实条目，也包含有时间边界、人物和情境的连贯事件。MinScene 将对话划分为情景记忆单元，并用最小描述长度（MDL）原则自动确定场景数量与边界，帮助智能体按事件检索经历。</p><div class="detail-actions"><a class="button text-button" href="index.html#research">返回研究项目</a></div><div class="detail-byline">马可欣 · 第一作者 <span>·</span> Episodic Memory / Dialogue Memory</div></section>
+
+    <section class="presentation-slide detail-body shell" data-slide-label="研究问题"><div class="detail-section"><div class="section-kicker">01 / PROBLEM</div><div><h2>对话是连续经历，不是扁平事实列表</h2><p>现有智能体记忆常用键值、向量或图结构存储信息，容易将一段经历拆成彼此孤立的事实。但回忆一个人或事件，往往需要重建“谁、何时、何地、发生了什么”的整体情景。缺少事件边界会让检索到的内容失去时间与上下文关联。</p><p>MinScene 将<strong>情景（scene）</strong>作为情景记忆的基本单元：一段时间内保持连贯的对话事件。核心问题是如何在没有边界标注的情况下，自动发现这些事件单元。</p><figure class="detail-figure inline-figure"><img src="MinScene/picture/intro_example_preview.png" alt="MinScene 论文中的情景记忆动机示例。" loading="lazy"><figcaption><strong>图 1.</strong> 研究动机：围绕人物、时间和事件组织对话，有助于重建连贯经历。</figcaption></figure><aside class="insight-note"><span class="note-label">核心思路</span><p>用信息压缩原则选择对话分段：好的边界既能保留段内事件规律，也不会引入过多分段复杂度。</p></aside></div></div></section>
+
+    <section class="presentation-slide detail-body shell" data-slide-label="方法"><div class="detail-section"><div class="section-kicker">02 / METHOD</div><div><h2>用 MDL 自动发现情景边界</h2><p>MinScene 从信息论的最小描述长度（Minimum Description Length, MDL）出发，将场景分割视为全局优化问题。它在对话流中评估候选边界，并选择总编码长度最短的分区，从而同时决定场景数量与边界位置。</p><figure class="detail-figure method-figure"><img src="MinScene/picture/framework115_preview.png" alt="MinScene 系统框架：提取对话特征、通过 MDL 分割场景、按人物与场景组织记忆并检索。" loading="lazy"><figcaption><strong>图 2.</strong> MinScene 将对话流转换为情景单元，再结合人物与场景信息支持记忆检索。</figcaption></figure><ol class="method-steps"><li><span class="step-index">01</span><div><h3>整理对话序列</h3><p>按顺序处理对话，并提取用于刻画局部内容与事件变化的表示。</p></div></li><li><span class="step-index">02</span><div><h3>生成候选边界</h3><p>在相邻对话片段之间评估是否形成新的情景边界。</p></div></li><li><span class="step-index">03</span><div><h3>MDL 全局分段</h3><p>优化数据描述长度与分段代价，自动确定边界位置及场景数量。</p></div></li><li><span class="step-index">04</span><div><h3>形成情景记忆</h3><p>将连续、时间有界的对话组织为可检索的情景记忆单元。</p></div></li><li><span class="step-index">05</span><div><h3>结合检索回答</h3><p>检索相关记忆并将相邻场景上下文纳入回答过程。</p></div></li></ol></div></div></section>
+
+    <section class="presentation-slide detail-body shell" data-slide-label="基准与结果"><div class="detail-section"><div class="section-kicker">03 / BENCHMARK & RESULTS</div><div><h2>跨对话与情景记忆基准评测</h2><p>实验覆盖 LOCOMO 的单跳、多跳、时间和开放域任务，以及 EpBench 的通用、科幻和新闻情景记忆子集。评测与传统 RAG、HippoRAG，以及 Zep、Mem0、LangMem、A-Mem、PowerMem 等记忆系统比较；采用 F1 与 LLM-as-a-Judge（J）指标，报告 5 次运行平均值。</p><div class="metric-grid"><div class="metric-card"><span class="metric-value">+12.65%</span><span class="metric-label">平均 F1 提升</span><span class="metric-context">相对基线平均表现</span></div><div class="metric-card"><span class="metric-value">+18.74%</span><span class="metric-label">平均 J 提升</span><span class="metric-context">相对基线平均表现</span></div><div class="metric-card"><span class="metric-value">59.51</span><span class="metric-label">LOCOMO Open F1</span><span class="metric-context">该数据集最佳结果</span></div><div class="metric-card"><span class="metric-value">82.64</span><span class="metric-label">LOCOMO Open J</span><span class="metric-context">该数据集最佳结果</span></div></div><p class="metric-caveat">论文报告 MinScene 在多数据集上平均提升 12.65 F1 和 18.74 J；在 LOCOMO Open 上相对普通 RAG 分别提升 22.64 F1 和 24.04 J。表中数值按论文记载呈现。</p></div></div></section>
+
+    <section class="presentation-slide detail-gallery shell" data-slide-label="研究贡献"><div class="section-kicker">04 / TAKEAWAY</div><h2>让记忆边界贴合事件结构</h2><p>MinScene 以 MDL 自动划分连贯情景，为智能体提供更贴近真实经历结构的长期记忆与检索单元。</p></section>
+
+    <section class="presentation-slide detail-footer" data-slide-label="论文信息"><div class="shell detail-footer-inner"><div><div class="section-kicker">MINSCENE · AAAI 2027</div><h2>Finding Episodic Memory<br>Boundaries Through Compression</h2></div><div class="detail-actions"><a class="button detail-light-button" href="index.html#research">返回所有项目</a></div></div></section>
+  </main>
+  <footer class="site-footer"><div class="shell footer-inner"><a class="footer-brand" href="index.html#top">M<span>.</span></a><span>© <span id="year">2026</span> 马可欣 · 保持好奇。</span><a href="#main">回到顶部 ↑</a></div></footer>
+  <script src="script.js" defer></script><script src="presentation.js" defer></script>
+</body>
+</html>

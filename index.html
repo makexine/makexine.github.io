@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f5f0">
+  <meta name="description" content="马可欣的个人主页：研究 Agent 记忆、检索增强生成、向量数据质量与智能体评测。">
+  <title>马可欣 · AI Research & Engineering</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳转到正文</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="#top" aria-label="马可欣，返回顶部"><span class="brand-mark">M<span class="brand-dot">.</span></span><span class="brand-name">MA KEXIN</span></a>
+      <nav aria-label="主导航">
+        <a href="#about">关于</a><a href="#research">研究</a><a href="#experience">经历</a><a class="nav-contact" data-github href="https://github.com/makexine" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero shell" id="top" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="status-dot" aria-hidden="true"></span> RESEARCHER · BUILDER · PROBLEM SOLVER</div>
+        <h1 id="hero-title">让智能体<span class="serif-italic">记得更好，</span><br>也<span class="highlight">做得更好。</span></h1>
+        <p class="hero-lead">你好，我是<span class="lead-name">马可欣</span>。我关注 Agent 记忆、检索增强生成与数据质量，致力于让 AI 系统在真实世界中更可靠地思考与行动。</p>
+        <div class="hero-actions"><a class="button primary" href="#research">探索我的研究 <span aria-hidden="true">↘</span></a><a class="button text-button" data-github href="https://github.com/makexine" target="_blank" rel="noopener noreferrer">在 GitHub 找到我 <span aria-hidden="true">↗</span></a></div>
+        <div class="hero-meta"><span>中国 · 国防科技大学</span><span class="meta-separator" aria-hidden="true"></span><span>研究生 / AI 工程实践者</span></div>
+      </div>
+      <div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit orbit-three"></div><div class="art-core"><span class="core-glyph">M<span>.</span></span></div><div class="satellite satellite-one"></div><div class="satellite satellite-two"></div><div class="satellite satellite-three"></div><span class="art-label label-one">MEMORY</span><span class="art-label label-two">RETRIEVAL</span><span class="art-label label-three">AGENTS</span><span class="art-index">001 / ∞</span></div>
+    </section>
+
+    <section class="intro-band" id="about"><div class="shell intro-grid"><div class="section-kicker">01 / ABOUT ME</div><div><h2>从数据质量出发，<br><em>走向更可靠的智能体。</em></h2><p>我在国防科技大学智能数据科学系攻读博士学位，研究面向检索增强大模型的向量数据质量管理，并探索长期记忆、语义检索和具身智能。研究之外，我在京东零售智能零售部主导经营 Agent 评测基准与分层记忆项目，推动研究方法落地真实业务。</p><div class="focus-tags" aria-label="研究方向"><span>Agent Memory</span><span>RAG & Retrieval</span><span>Data Quality</span><span>Agent Evaluation</span></div></div></div></section>
+
+    <section class="section shell" id="research"><div class="section-heading"><div><div class="section-kicker">02 / SELECTED WORK</div><h2>研究与<span class="serif-italic">探索</span><span class="heading-period">.</span></h2></div><p>从论文到开源实现，<br>围绕可信赖的 AI 系统持续探索。</p></div>
+      <div class="work-category"><h3 class="category-title">Agent 记忆的划分、更新与冲突治理</h3><div class="work-list">
+        <a class="work-card work-card-link" href="dqma.html" aria-label="查看 Conflict-Aware Memory for Embodied Agents 项目详情"><div class="work-number">01</div><div class="work-content"><div class="work-meta"><span class="pill">ACL · CCF A</span><span>2026 · Oral 推荐 · 第一作者</span></div><h3>Conflict-Aware Memory for Embodied Agents: Enhancing Vector Data Quality via Detection Rules</h3><p>提出冲突检测规则（CDRs）与向量库索引修正算法，治理具身智能体记忆冲突，并构建工程记忆测试 benchmark。</p><div class="work-links"><span>项目介绍 ↗</span><span>Paper ↗</span><span>Code ↗</span></div><div class="project-preview"><span class="preview-kicker">PROJECT ABSTRACT</span><strong>面向具身智能体的冲突感知记忆</strong><span>将记忆表示为原文—向量 key–value 记录，在其上应用数据依赖规则（CDRs），识别语义冲突并修剪向量索引。</span><span class="preview-result">四场景实验：GA +15.25%，IA +14.25%<small>相对基础 LLM planner</small></span><span class="preview-more">查看完整摘要与论文图 ↗</span></div></div><span class="work-arrow" aria-hidden="true">↗</span></a>
+        <a class="work-card work-card-link" href="sqemem.html" aria-label="查看 SQEMem 项目详情"><div class="work-number">02</div><div class="work-content"><div class="work-meta"><span class="pill">AAAI · CCF A</span><span>2027 · 合作者</span></div><h3>SQEMem: Reformulating Long-Term Agent Memory Retrieval as Semantic Query Engine Execution</h3><p>将长期智能体记忆检索重构为可执行的语义查询程序。</p><div class="work-links"><span>项目介绍 ↗</span></div><div class="project-preview"><span class="preview-kicker">PROJECT ABSTRACT</span><strong>让 Agent 用程序查询长期记忆</strong><span>规划器生成受限语义查询程序，组合记忆筛选、关联与聚合，并返回带来源的证据。</span><span class="preview-result">LoCoMo-Q · 证据召回 94.5%<small>金标准查询程序</small></span><span class="preview-more">查看完整项目介绍 ↗</span></div></div><span class="work-arrow" aria-hidden="true">↗</span></a>
+        <a class="work-card work-card-link" href="dune.html" aria-label="查看 DUNE 项目详情"><div class="work-number">03</div><div class="work-content"><div class="work-meta"><span class="pill">ACL · CCF A</span><span>2027 · 第一作者</span></div><h3>DUNE: Keeping Derived Memories Consistent with Changing Facts</h3><p>研究源事实更新后，如何追踪并修订由其推导出的下游记忆。</p><div class="work-links"><span>项目介绍 ↗</span></div><div class="project-preview"><span class="preview-kicker">PROJECT ABSTRACT</span><strong>让记忆更新沿依赖关系传递</strong><span>将源证据、派生结论及其依赖关系组织成图；事实更新后，传播状态变化并识别过时结论。</span><span class="preview-result">DRM-bench · 3,200 个两轮场景<small>语义 / 情景 / 程序记忆</small></span><span class="preview-more">查看完整项目介绍 ↗</span></div></div><span class="work-arrow" aria-hidden="true">↗</span></a>
+        <a class="work-card work-card-link" href="minscene.html" aria-label="查看 MinScene 项目详情"><div class="work-number">04</div><div class="work-content"><div class="work-meta"><span class="pill">AAAI · CCF A</span><span>2027 · 第一作者</span></div><h3>MinScene: Finding Episodic Memory Boundaries Through Compression</h3><p>以最小描述长度自动发现对话中的情景记忆边界。</p><div class="work-links"><span>项目介绍 ↗</span></div><div class="project-preview"><span class="preview-kicker">PROJECT ABSTRACT</span><strong>让智能体按连贯事件回忆</strong><span>将情景划分建模为 MDL 全局优化，自动确定场景数量与边界位置。</span><span class="preview-result">平均 +12.65 F1 · +18.74 J<small>多种对话与情景记忆数据集</small></span><span class="preview-more">查看完整项目介绍 ↗</span></div></div><span class="work-arrow" aria-hidden="true">↗</span></a>
+      </div></div>
+      <div class="work-category"><h3 class="category-title">Agent 能力评测</h3><div class="work-list">
+        <article class="work-card"><div class="work-number">05</div><div class="work-content"><div class="work-meta"><span class="pill">ACL · CCF A</span><span>2027 · 在投 · 第一作者</span></div><h3>Emarket-Bench: A Market Simulation Benchmark for Long-Horizon Agents in Multi-Merchant Environments</h3><p>构建经验锚定的多智能体市场仿真基准，用于长周期 Agent 评测。</p></div><span class="work-arrow" aria-hidden="true">↗</span></article>
+      </div></div>
+      <div class="work-category"><h3 class="category-title">规则结合大模型的语义与数据质量检测</h3><div class="work-list">
+        <article class="work-card"><div class="work-number">06</div><div class="work-content"><div class="work-meta"><span class="pill">EMNLP · CCF B Findings</span><span>2024 · 第一作者</span></div><h3>Context-Driven Index Trimming: A Data Quality Perspective to Enhancing Precision of RALMs</h3><p>针对向量检索中上下文相似但语义相反的噪声，提出逻辑规则与索引修剪算法（CDIT）。</p><div class="work-links"><a href="https://aclanthology.org/2024.findings-emnlp.281/" target="_blank" rel="noopener noreferrer">Paper ↗</a><a href="https://github.com/makexine/CDIT" target="_blank" rel="noopener noreferrer">Code ↗</a></div></div><span class="work-arrow" aria-hidden="true">↗</span></article>
+        <a class="work-card work-card-link" href="clear.html" aria-label="查看 CLEAR 项目详情"><div class="work-number">07</div><div class="work-content"><div class="work-meta"><span class="pill">ICDE · CCF A</span><span>2025 · 共同一作</span></div><h3>CLEAR: A Parser-Independent Disambiguation Framework for NL2SQL</h3><p>提出解析器无关的 NL2SQL 歧义检测、交互澄清与输入重写框架，并构建 CLAMBSQL 基准。</p><div class="work-links"><span>项目介绍 ↗</span><span>Paper ↗</span><span>Code ↗</span></div><div class="project-preview"><span class="preview-kicker">PROJECT ABSTRACT</span><strong>先澄清用户意图，再生成 SQL</strong><span>检测查询与 schema 歧义，展示候选解释供用户选择，再重写输入以适配不同 NL2SQL 解析器。</span><span class="preview-result">CLAMBSQL · 1,400 个样例<small>覆盖七类歧义</small></span><span class="preview-more">查看完整项目介绍 ↗</span></div></div><span class="work-arrow" aria-hidden="true">↗</span></a>
+        <a class="work-card work-card-link" href="docchecker.html" aria-label="查看 DocChecker 项目详情"><div class="work-number">08</div><div class="work-content"><div class="work-meta"><span class="pill">SIGMOD · CCF A</span><span>2026 · 共同一作</span></div><h3>Detecting Contradictions Within and Across Documents</h3><p>提出 DocChecker，以图结构融合与 RICO 规则检测文档内及跨文档矛盾，并回溯定位原文证据。</p><div class="work-links"><span>项目介绍 ↗</span><span>Paper ↗</span></div><div class="project-preview"><span class="preview-kicker">PROJECT ABSTRACT</span><strong>让分散在文档中的矛盾可检测、可追溯</strong><span>将文档转为属性图并对齐实体关系，学习 RICO 规则后并行检测冲突，定位对应原文片段。</span><span class="preview-result">平均 F1 0.900 · 最高 0.935<small>单文档内与跨文档矛盾检测</small></span><span class="preview-more">查看完整项目介绍 ↗</span></div></div><span class="work-arrow" aria-hidden="true">↗</span></a>
+        <article class="work-card"><div class="work-number">09</div><div class="work-content"><div class="work-meta"><span class="pill">IJCNN · CCF C</span><span>2025 · 共同一作</span></div><h3>Enhancing Vector Data Quality through Negative Learning for Retrieval-augmented Large Models</h3><p>提出负学习规则，将 RAG 上下文分为正、负、不确定三类，从低质数据中挖掘隐藏约束信息。</p><div class="work-links"><a href="https://ieeexplore.ieee.org/document/11229352" target="_blank" rel="noopener noreferrer">Paper ↗</a></div></div><span class="work-arrow" aria-hidden="true">↗</span></article>
+      </div></div>
+      <div class="work-category"><h3 class="category-title">长周期任务的策略结构与合成</h3><div class="work-list">
+        <article class="work-card"><div class="work-number">10</div><div class="work-content"><div class="work-meta"><span class="pill">PLDI · CCF A</span><span>2026 · 贡献者</span></div><h3>Neuro-Symbolic Hierarchical Learning for Long-Horizon Robotic Task</h3><p>长周期机器人任务中的神经符号分层学习研究。</p><div class="work-links"><a href="https://dl.acm.org/doi/epdf/10.1145/3808338" target="_blank" rel="noopener noreferrer">Paper ↗</a></div></div><span class="work-arrow" aria-hidden="true">↗</span></article>
+        <article class="work-card"><div class="work-number">11</div><div class="work-content"><div class="work-meta"><span class="pill">NeuS · EI</span><span>2025 · 贡献者</span></div><h3>Differentiable Synthesis of Behavior Tree Architectures and Execution Nodes</h3><p>行为树架构与执行节点的可微分合成。</p><div class="work-links"><a href="https://proceedings.mlr.press/v288/huang25a.html" target="_blank" rel="noopener noreferrer">Paper ↗</a></div></div><span class="work-arrow" aria-hidden="true">↗</span></article>
+      </div></div>
+      <div class="work-category project-category"><h3 class="category-title">开源与具身智能项目</h3><div class="work-list">
+        <article class="work-card"><div class="work-number">12</div><div class="work-content"><div class="work-meta"><span class="pill">OPEN SOURCE · EMBODIED AI</span><span>2023 · CCF 中国软件大会全国一等奖</span></div><h3>RoboWaiter</h3><p>基于大模型与行为树的生成式具身智能体。我负责机器人高层规划，将自然语言指令转为机器人目的状态。</p><div class="work-links"><a href="https://github.com/HPCL-EI/RoboWaiter" target="_blank" rel="noopener noreferrer">Code ↗</a></div></div><span class="work-arrow" aria-hidden="true">↗</span></article>
+      </div></div>
+      <a class="more-link" data-github href="https://github.com/makexine" target="_blank" rel="noopener noreferrer">更多项目在 GitHub <span aria-hidden="true">↗</span></a>
+    </section>
+
+    <section class="experience-section" id="experience"><div class="shell experience-grid"><div><div class="section-kicker">02 / EXPERIENCE</div><h2>实践，<br><span class="serif-italic">不止于论文。</span></h2><p class="experience-intro">将研究中的方法应用到真实的产品、数据和用户问题中。</p></div><div class="experience-items"><a class="experience-item experience-item-link" href="jd-retail.html" aria-label="查看京东零售智能零售部实习详情"><div class="experience-top"><h3>京东 · 零售智能零售部</h3><span>TGT 人才计划</span></div><p>主导长周期经营 Agent 评测基准 Emarket-Bench、全托管经营 Agent 策略记忆和 Joybuy 个性化记忆项目；参与 JoyAI 执行链路的测试与分析。</p><span class="experience-link-label">查看实习项目详情 ↗</span></a><article class="experience-item"><div class="experience-top"><h3>国防科技大学</h3><span>2022 — 至今</span></div><p>智能数据科学系博士研究生，聚焦检索增强、向量数据质量与智能体记忆。</p></article><article class="experience-item"><div class="experience-top"><h3>国防科技大学</h3><span>2018 — 2022</span></div><p>计算机科学与技术专业，本科。</p></article></div></div></section>
+
+    <section class="closing shell"><div class="section-kicker">03 / CONNECT</div><h2>保持好奇，<br><span class="serif-italic">继续探索。</span></h2><p>更多代码、实验与开放项目，欢迎来 GitHub 看看。</p><a class="button primary" data-github href="https://github.com/makexine" target="_blank" rel="noopener noreferrer">访问我的 GitHub <span aria-hidden="true">↗</span></a></section>
+  </main>
+  <footer class="site-footer"><div class="shell footer-inner"><a class="footer-brand" href="#top">M<span>.</span></a><span>© <span id="year">2026</span> 马可欣 · 保持好奇。</span><a href="#top">回到顶部 ↑</a></div></footer>
+  <script src="script.js" defer></script>
+</body>
+</html>
