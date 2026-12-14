@@ -37,9 +37,17 @@
             </div>
           </div>
           <p>基线均值按数据集分别计算，对 RAG（LongMemEval 中为 NaiveRAG）、Mem0、MemoryOS、A-MEM、Zep、LightMem 和 MemOS 的总体准确率取算术平均。</p>
+          <h3 id="evidence" style="margin:32px 0 12px;scroll-margin-top:100px">LoCoMo-Q：每题平均返回 6.6 条记忆，比固定取 20 条少 67%</h3>
+          <p>在 LoCoMo-Q 标注子集上，SQEMem 自动生成查询程序，找回了 <strong>84.2%</strong> 的标准证据组（召回率）。在返回的记录中，<strong>48.0%</strong> 属于标准证据（精确率）。</p>
+          <figure class="detail-figure" style="max-width:930px;margin:22px auto">
+            <a href="SQEMem_assets/evidence_metric.png" target="_blank" rel="noopener" aria-label="在新标签页查看 LoCoMo-Q 证据检索对比原图" style="display:block;cursor:zoom-in">
+              <img src="SQEMem_assets/evidence_metric.png" width="1860" height="802" loading="lazy" alt="LoCoMo-Q 分题型对比：左图是召回率，右图是精确率。深蓝色的 SQEMem 在单跳、多跳、时间推理和开放域问题上的精确率均最高。">
+            </a>
+            <figcaption><strong>图 3.</strong> 证据召回率（左）与精确率（右）。在单跳、多跳、时间推理和开放域问题上，SQEMem（深蓝色）的精确率均高于 7 种基线，召回率则未在所有题型上领先。</figcaption>
+          </figure>
           <aside class="insight-note">
-            <span class="note-label">LoCoMo-Q · 证据检索</span>
-            <p>在标注子集上，自动生成的查询程序召回了 <strong>84.2%</strong> 的标准证据组，比人工编写的程序（94.5%）低 <strong>10.3 个百分点</strong>。人工程序的问答准确率为 86.2%（暂定），这组结果单独评估，不计入上面的基线均值。</p>
+            <span class="note-label">人工编写的查询程序用来评估什么？</span>
+            <p>标注人员先确定每道题需要哪些证据，再手写查询程序，交给同一个引擎执行。这样可以单独考察引擎在给定查询逻辑时的表现。人工程序的证据召回率为 <strong>94.5%</strong>，比自动生成的程序高 <strong>10.3 个百分点</strong>。这项对照不计入基线均值。</p>
           </aside>
         </div>
       </div>
